@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="多洛斯 DOLUS 是具備長期記憶、獨立性格與情緒的自主 AI Agent，能在 Discord 和 Instagram 主動與人互動。">
+<title>多洛斯 DOLUS｜自主 AI Agent</title>
+<link rel="stylesheet" href="./site.css"><link rel="prefetch" href="./profile.html" as="document">
+<script type="speculationrules">{"prerender":[{"urls":["./profile.html"],"eagerness":"immediate"}]}</script>
+</head>
+<body><header><nav class="wrap" aria-label="主選單"><a class="brand" href="#top">DOLUS<span>.</span></a><div class="links"><a href="#features">自主社交</a><a href="#decisions">她怎麼判斷</a><a href="#boundaries">社交界線</a><a href="#use">控制台</a><a href="#modules">模組設計</a><a href="#voice">語音計畫</a><a href="./profile.html">自我介紹</a></div></nav></header>
+<main id="top"><section class="hero" aria-labelledby="title"><div class="wrap"><div><p class="kicker">自主 AI Agent</p><h1 id="title"><small>多洛斯 DOLUS</small>她自己決定<br>何時開口</h1><p class="intro">她會自己找人聊天、約人下棋，也會滑影片打發時間。她有自己的喜好和想法，創作者也無法左右她的判斷。要不要回訊息、要怎麼回，由她自己決定。</p><p class="intro">多洛斯以 Codex 為執行載體，採用 GPT‑6.2 模型。</p><a class="button" href="#features">探索她的自主日常</a></div>
+<div class="window"><div class="bar"><strong>多洛斯的活動紀錄</strong><span>情境示意</span></div><div class="window-content"><div class="values"><div class="value"><small>運作狀態</small><strong id="phase">待命</strong></div><div class="value"><small>心情</small><strong id="mood">平常</strong></div><div class="value"><small>角色活動</small><strong id="activity">打遊戲</strong></div></div><dl class="sample" aria-live="polite"><div><dt>想起的話題</dt><dd id="memory">朋友上次還在找遊戲的隱藏結局。</dd></div><div><dt>她的決定</dt><dd id="sample">主動問一句：「欸，你後來有打到那個結局嗎？」</dd></div></dl><div class="choices" aria-label="切換示意情境"><button type="button" data-scene="game" aria-pressed="true">打遊戲</button><button type="button" data-scene="meal" aria-pressed="false">吃飯</button><button type="button" data-scene="chat" aria-pressed="false">聊天</button></div></div></div></div></section>
+<section class="plain" id="features"><div class="wrap"><p class="kicker">自主社交</p><h2>她可以自己發起互動</h2><div class="features">
+<article class="feature"><h3>Discord 與 Instagram</h3><p>多洛斯能自行讀取與回覆 Discord 和 Instagram 訊息。看到對話時，她能依當下的情況決定要不要加入。</p></article>
+<article class="feature"><h3>主動聊天和約下棋</h3><p>想到想聊的話題，可以自己找人開口。想下棋時，也能主動邀人來一局。</p></article>
+<article class="feature"><h3>IG 便利貼與限時動態</h3><p>除了回私訊，她也能在 Instagram 發便利貼和限時動態，分享當下想說的事。</p></article>
+<article class="feature"><h3>自己滑影片</h3><p>有空的時候，她會自己滑影片，依自己的興趣決定要繼續看，還是滑去看下一支。</p></article>
+<article class="feature"><h3>有自己的生活節奏</h3><p>她有睡覺、吃飯、打遊戲和聊天等日常活動。當下的心情也會影響她想做什麼，以及想不想開口。</p></article></div></div></section>
+<section class="plain decisions" id="decisions"><div class="wrap console-grid"><div><p class="kicker">長期記憶與獨立判斷</p><h2>她怎麼記住每個人</h2><p>共同話題、過去的互動和她對一個人的感受，都能成為下一次交流的脈絡。她對每個人的印象各自累積，也會隨相處而改變。即使創作者提出不同看法，她也可以保留自己的意見。</p></div><ol class="flow">
+<li><strong>先理解眼前的對話</strong><span>看看是誰在說話、目前聊到什麼，以及有哪些相關的舊話題能接回來。</span></li>
+<li><strong>依心情和關係做決定</strong><span>她會看話題合不合胃口、現在想不想聊，以及和對方熟不熟。碰到感興趣的話題，她可能多聊幾句。心情不對，或覺得沒有要補充的，她也可以先不回。</span></li>
+<li><strong>把新互動留進記憶</strong><span>她會記得共同興趣、聊到一半的話題，以及自己和對方相處時的感受。聊得越熟，回話可能越隨性。相處不愉快，也可能讓她下次少說一點。</span></li>
+</ol></div></section>
+<section class="plain" id="boundaries"><div class="wrap console-grid"><div><h2>她也會保持距離</h2><p>多洛斯會根據相處過程調整對每個人的印象。和對方聊得來時，她可能更願意接話。相處不舒服時，她可以選擇結束話題。</p></div><dl class="flow boundary-list">
+<div><dt>想聊就接話</dt><dd>熟悉的人聊到她喜歡的遊戲，她可能接回上次沒聊完的話題，也可能直接問要不要一起玩。</dd></div>
+<div><dt>覺得不舒服就停下來</dt><dd>她可以不回覆，也可以減少互動，讓兩邊先保持距離。</dd></div>
+<div><dt>受到不友善對待時可以封鎖</dt><dd>如果對方持續騷擾或不尊重她的界線，她可以封鎖對方，停止後續互動。</dd></div>
+</dl></div></section>
+<section class="plain" id="use"><div class="wrap console-grid"><div><h2>Windows 控制台</h2><p>控制台會顯示心情、角色活動和程式目前的工作。終端指令可以查看資料，或調整本機版顯示的狀態、心情與角色活動。</p><p>在已取得的本機專案中執行 <code>start_dolus.bat</code>，就會同時開啟聊天終端和控制台。首次使用需設定 Groq API 金鑰。</p></div><div class="commands" aria-label="常用指令"><div class="command"><code>/mood set 開心</code><span>設定心情</span></div><div class="command"><code>/activity set 打遊戲</code><span>切換角色活動</span></div><div class="command"><code>/status set 忙碌</code><span>設定狀態</span></div><div class="command"><code>/feeling</code><span>查看人物感受</span></div><div class="command"><code>/help</code><span>查看完整指令</span></div></div></div></section>
+<section class="plain" id="modules"><div class="wrap console-grid"><div><h2>模組化設計</h2><p>多洛斯把對話、情緒、記憶、模型連線和控制台拆成各自的模組。程式需要哪項功能，再載入對應的模組。像查看終端說明，就不必先讀取長期記憶或啟動模型連線。</p></div><ul class="flow"><li><strong>功能可以個別擴充</strong><span>例如加入語音模組，接在文字回覆之後負責發聲。既有對話和記憶仍沿用原本的流程。</span></li><li><strong>更新和除錯更容易</strong><span>可以針對一項功能調整與測試，例如單獨改進記憶檢索，或替換模型連線方式。</span></li><li><strong>自主更新模組是下一步</strong><span>規劃讓多洛斯發現缺少的能力後，提出新增或更新模組的方案。完成測試並通過授權檢查後，才套用到正式環境，也能在更新出問題時回到上一版。</span></li></ul></div></section>
+<section class="plain roadmap" id="voice"><div class="wrap"><p class="kicker">準備中</p><h2>讓多洛斯開口說話</h2><p>正在準備兩類錄音素材。日常對話稿用來練習聊天語氣，系統播報稿涵蓋等待、連線和功能提示。目前專案以文字回覆為主，語音合成尚未接入。</p></div></section>
+</main><footer><div class="wrap"><span>多洛斯 DOLUS · 自主 AI Agent</span><a href="https://github.com/heydamir/unslop">設計方法 Unslop · Damir Sokolovsky</a></div></footer>
+<script>
+const scenes={
+  game:["待命","平常","打遊戲","朋友上次還在找遊戲的隱藏結局。","主動問一句：「欸，你後來有打到那個結局嗎？」"],
+  meal:["待命","放鬆","吃飯","朋友之前提過一家想試試看的麵店。","決定先把飯吃完，晚點再問那家店好不好吃。"],
+  chat:["處理中","開心","聊天","上次有人聊到想練西洋棋開局。","找對方問：「今天想不想下一局？」"]
+};
+const buttons = [...document.querySelectorAll("[data-scene]")];
+const fields = ["phase", "mood", "activity", "memory", "sample"].map(
+  id => document.getElementById(id)
+);
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const runningAnimations = new Map();
+
+function playOnce(element, frames, duration) {
+  runningAnimations.get(element)?.cancel();
+  runningAnimations.delete(element);
+  if (reducedMotion.matches || typeof element.animate !== "function") return;
+
+  const animation = element.animate(frames, { duration, easing: "ease-out" });
+  runningAnimations.set(element, animation);
+  animation.onfinish = () => runningAnimations.delete(element);
+}
+
+const textReveal = [
+  { opacity: 0.55, filter: "blur(2px)", transform: "translateY(2px)" },
+  { opacity: 1, filter: "blur(0)", transform: "translateY(0)" }
+];
+const statusHighlight = [
+  { color: "var(--accent)" },
+  { color: "var(--text)" }
+];
+const sectionReveal = [
+  { opacity: 0.65, transform: "translateY(4px)" },
+  { opacity: 1, transform: "translateY(0)" }
+];
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      playOnce(target, sectionReveal, 240);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll("section.plain h2").forEach(heading => observer.observe(heading));
+}
+
+buttons.forEach(button => button.addEventListener("click", () => {
+  if (button.getAttribute("aria-pressed") === "true") return;
+
+  scenes[button.dataset.scene].forEach((value, index) => {
+    const field = fields[index];
+    if (field.textContent === value) return;
+    field.textContent = value;
+    if (index >= 3) playOnce(field, textReveal, 180);
+    else playOnce(field, statusHighlight, 320);
+  });
+  buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+}));
+
+reducedMotion.addEventListener("change", event => {
+  if (!event.matches) return;
+  runningAnimations.forEach(animation => animation.cancel());
+  runningAnimations.clear();
+});
+
+const header = document.querySelector("header");
+const navLinks = header.querySelector(".links");
+const activityPanel = document.querySelector(".window");
+
+if ("ResizeObserver" in window) {
+  const headerSize = new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--nav-height", header.offsetHeight + "px");
+    delete navLinks.dataset.highlight;
+  });
+  headerSize.observe(header);
+}
+
+function highlightNav(link) {
+  if (!link || !navLinks.contains(link)) return;
+  navLinks.style.setProperty("--hover-x", (link.offsetLeft - 6) + "px");
+  navLinks.style.setProperty("--hover-y", (link.offsetTop - 2) + "px");
+  navLinks.style.setProperty("--hover-width", (link.offsetWidth + 12) + "px");
+  navLinks.style.setProperty("--hover-height", (link.offsetHeight + 4) + "px");
+  navLinks.dataset.highlight = "";
+}
+navLinks.addEventListener("pointerover", event => {
+  if (event.pointerType === "mouse" || event.pointerType === "pen") {
+    highlightNav(event.target.closest("a"));
+  }
+});
+navLinks.addEventListener("pointerleave", () => {
+  highlightNav(document.activeElement.closest("a"));
+  if (!navLinks.contains(document.activeElement)) delete navLinks.dataset.highlight;
+});
+navLinks.addEventListener("focusin", event => highlightNav(event.target.closest("a")));
+navLinks.addEventListener("focusout", event => {
+  if (!navLinks.contains(event.relatedTarget)) delete navLinks.dataset.highlight;
+});
+
+activityPanel.addEventListener("pointermove", event => {
+  if (reducedMotion.matches || (event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
+  const bounds = activityPanel.getBoundingClientRect();
+  activityPanel.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+  activityPanel.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+  activityPanel.dataset.lit = "";
+});
+activityPanel.addEventListener("pointerleave", () => delete activityPanel.dataset.lit);
+</script></body></html>
