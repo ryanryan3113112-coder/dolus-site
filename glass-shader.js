@@ -10,7 +10,7 @@ function createRenderer() {
   canvas.className = "glass-shader";
   canvas.setAttribute("aria-hidden", "true");
   const gl = canvas.getContext("webgl", {
-    alpha: true, premultipliedAlpha: false, antialias: false,
+    alpha: true, premultipliedAlpha: true, antialias: false,
   });
   if (!gl) return null;
 
@@ -29,7 +29,8 @@ function createRenderer() {
       "  float halo=1.-smoothstep(0.,.50,length(delta));",
       "  float edge=1.-smoothstep(0.,.009,borderDistance);",
       "  float glint=edge*halo*(.45+.55*halo);",
-      "  gl_FragColor=vec4(1.,.73,.54,halo*.105+glint*.60);",
+      "  float alpha=halo*.10+glint*.55;",
+      "  gl_FragColor=vec4(vec3(1.,.73,.54)*alpha,alpha);",
       "}",
     ].join("\n")],
   ];
