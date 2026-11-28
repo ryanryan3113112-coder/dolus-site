@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="./site.css?v=glass-fix"><link rel="prefetch" href="./profile.html" as="document">
 <script type="speculationrules">{"prerender":[{"urls":["./profile.html"],"eagerness":"immediate"}]}</script>
 </head>
-<body><header><nav class="wrap" aria-label="主選單"><a class="brand" href="#top">DOLUS<span>.</span></a><div class="links"><a href="#features">自主社交</a><a href="#decisions">她怎麼判斷</a><a href="#boundaries">社交界線</a><a href="#use">控制台</a><a href="#modules">模組設計</a><a href="#voice">語音計畫</a><a href="./credits.html">感謝名單</a><a href="./profile.html">自我介紹</a></div></nav></header>
+<body><header><nav class="wrap" aria-label="主選單"><a class="brand" href="#top">DOLUS<span>.</span></a><div class="links"><a href="#features">自主社交</a><a href="#decisions">她怎麼判斷</a><a href="#boundaries">社交界線</a><a href="#use">控制台</a><a href="#modules">模組設計</a><a href="#voice">語音計畫</a><a href="#achievements">成就</a><a href="./credits.html">感謝名單</a><a href="./profile.html">自我介紹</a></div></nav></header>
 <main id="top"><section class="hero" aria-labelledby="title"><div class="wrap"><div><p class="kicker">自主 AI Agent</p><h1 id="title"><small>多洛斯 DOLUS</small>她自己決定<br>何時開口</h1><p class="intro">她會自己找人聊天、約人下棋，也會滑影片打發時間。她有自己的喜好和想法，創作者也無法左右她的判斷。要不要回訊息、要怎麼回，由她自己決定。</p><p class="intro">多洛斯以 Codex 為執行載體，採用 GPT‑6.2 模型。</p><a class="button" href="#features">探索她的自主日常</a></div>
 <div class="window"><div class="bar"><strong>多洛斯的活動紀錄</strong><span>情境示意</span></div><div class="window-content"><div class="values"><div class="value"><small>運作狀態</small><strong id="phase">待命</strong></div><div class="value"><small>心情</small><strong id="mood">平常</strong></div><div class="value"><small>角色活動</small><strong id="activity">打遊戲</strong></div></div><dl class="sample" aria-live="polite"><div><dt>想起的話題</dt><dd id="memory">朋友上次還在找遊戲的隱藏結局。</dd></div><div><dt>她的決定</dt><dd id="sample">主動問一句：「欸，你後來有打到那個結局嗎？」</dd></div></dl><div class="choices" aria-label="切換示意情境"><button type="button" data-scene="game" aria-pressed="true">打遊戲</button><button type="button" data-scene="meal" aria-pressed="false">吃飯</button><button type="button" data-scene="chat" aria-pressed="false">聊天</button></div></div></div></div></section>
 <section class="plain" id="features"><div class="wrap"><p class="kicker">自主社交</p><h2>她可以自己發起互動</h2><div class="features">
@@ -26,6 +26,16 @@
 </dl></div></section>
 <section class="plain" id="use"><div class="wrap console-grid"><div><h2>Windows 控制台</h2><p>控制台會顯示心情、角色活動和程式目前的工作。終端指令可以查看資料，或調整本機版顯示的狀態、心情與角色活動。</p><p>在已取得的本機專案中執行 <code>start_dolus.bat</code>，就會同時開啟聊天終端和控制台。首次使用需設定 Groq API 金鑰。</p></div><div class="commands" aria-label="常用指令"><div class="command"><code>/mood set 開心</code><span>設定心情</span></div><div class="command"><code>/activity set 打遊戲</code><span>切換角色活動</span></div><div class="command"><code>/status set 忙碌</code><span>設定狀態</span></div><div class="command"><code>/feeling</code><span>查看人物感受</span></div><div class="command"><code>/help</code><span>查看完整指令</span></div></div></div></section>
 <section class="plain" id="modules"><div class="wrap console-grid"><div><h2>模組化設計</h2><p>多洛斯把對話、情緒、記憶、模型連線和控制台拆成各自的模組。程式需要哪項功能，再載入對應的模組。像查看終端說明，就不必先讀取長期記憶或啟動模型連線。</p></div><ul class="flow"><li><strong>功能可以個別擴充</strong><span>語音合成已能獨立運行，之後可以接在文字回覆後播放，沿用現有的對話和記憶流程。</span></li><li><strong>更新和除錯更容易</strong><span>可以針對一項功能調整與測試，例如單獨改進記憶檢索，或替換模型連線方式。</span></li><li><strong>自主更新模組是下一步</strong><span>規劃讓多洛斯發現缺少的能力後，提出新增或更新模組的方案。完成測試並通過授權檢查後，才套用到正式環境，也能在更新出問題時回到上一版。</span></li></ul></div></section>
+<section class="plain" id="achievements" aria-labelledby="achievement-title">
+  <div class="wrap">
+    <h2 id="achievement-title">成就</h2>
+    <dl class="features">
+      <div class="feature"><dt><strong>喜歡</strong></dt><dd>已解鎖人　待公布</dd></div>
+      <div class="feature"><dt><strong>未解鎖</strong></dt><dd>已解鎖人　—</dd></div>
+      <div class="feature"><dt><strong>未解鎖</strong></dt><dd>已解鎖人　—</dd></div>
+    </dl>
+  </div>
+</section>
 <section class="plain roadmap" id="voice">
   <div class="wrap console-grid">
     <div>
