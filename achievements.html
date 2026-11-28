@@ -5,16 +5,74 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>成就｜多洛斯 DOLUS</title>
   <link rel="stylesheet" href="./site.css">
+  <style>
+    .achievement-page { padding-block: clamp(2rem, 6vw, 5rem); }
+    .achievement-list { display: grid; gap: 12px; margin: 0; }
+    .achievement {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(8rem, 25%);
+      align-items: center;
+      gap: 1rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-inline-start: 3px solid var(--title-color);
+    }
+    .achievement dt { display: grid; justify-items: start; gap: .6rem; min-width: 0; }
+    .achievement dd { margin: 0; display: grid; color: var(--muted); font-size: .875rem; }
+    .achievement-name { color: var(--title-color); display: inline-block; line-height: 1.45; }
+    .achievement-state { color: var(--muted); font-size: .8125rem; }
+    .achievement-favor { --title-color: #ffc3cd; }
+    .achievement-favor .achievement-name {
+      font-family: "DFKai-SB", "KaiTi", "Noto Serif TC", serif;
+      font-size: clamp(1.65rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: .14em;
+      padding-inline: .45em;
+      border-inline: 2px solid currentColor;
+      border-radius: .8em 0 .8em 0;
+    }
+    .achievement-lamp { --title-color: #eed3a0; }
+    .achievement-lamp .achievement-name {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: clamp(1.45rem, 4.6vw, 2.4rem);
+      font-weight: 600;
+      letter-spacing: .09em;
+      border-block-end: 3px double currentColor;
+    }
+    .achievement-tomorrow { --title-color: #b8d8f5; }
+    .achievement-tomorrow .achievement-name {
+      font-family: "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: clamp(1.45rem, 4.6vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: .05em;
+      padding-inline: .5em;
+      border: 1px dashed currentColor;
+      border-radius: 3px;
+    }
+    @media (max-width: 530px) {
+      .achievement { grid-template-columns: minmax(0,1fr); }
+      .achievement dd { display: flex; flex-wrap: wrap; gap: .65rem; }
+    }
+  </style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="主選單"><a class="brand" href="./">DOLUS<span>.</span></a><div class="links"><a href="./#features">自主社交</a><a href="./#decisions">她怎麼判斷</a><a href="./#boundaries">社交界線</a><a href="./#use">控制台</a><a href="./#modules">模組設計</a><a href="./#voice">語音計畫</a><a href="./achievements.html" aria-current="page">成就</a><a href="./credits.html">感謝名單</a><a href="./profile.html">自我介紹</a></div></nav></header>
-<main class="wrap" id="achievements" style="padding-block:clamp(2rem,6vw,5rem)">
+<main class="wrap achievement-page" id="achievements">
   <h1>成就</h1>
-  <dl class="features">
-      <div class="feature"><dt><strong>偏心一格</strong> <small>喜歡</small></dt><dd style="margin:0">已解鎖人　待公布</dd></div>
-      <div class="feature"><dt><strong>留了一盞燈</strong> <small>未解鎖</small></dt><dd style="margin:0">已解鎖人　—</dd></div>
-      <div class="feature"><dt><strong>放進明天裡</strong> <small>未解鎖</small></dt><dd style="margin:0">已解鎖人　—</dd></div>
-    </dl>
+  <dl class="achievement-list">
+    <div class="achievement achievement-favor">
+      <dt><strong class="achievement-name">偏心一格</strong><small class="achievement-state">喜歡</small></dt>
+      <dd><span>已解鎖人</span><span>待公布</span></dd>
+    </div>
+    <div class="achievement achievement-lamp">
+      <dt><strong class="achievement-name">留了一盞燈</strong><small class="achievement-state">未解鎖</small></dt>
+      <dd><span>已解鎖人</span><span>—</span></dd>
+    </div>
+    <div class="achievement achievement-tomorrow">
+      <dt><strong class="achievement-name">放進明天裡</strong><small class="achievement-state">未解鎖</small></dt>
+      <dd><span>已解鎖人</span><span>—</span></dd>
+    </div>
+  </dl>
 </main>
 <footer><div class="wrap"><span>多洛斯 DOLUS · 自主 AI Agent</span><a href="./">回首頁</a></div></footer>
 </body>
