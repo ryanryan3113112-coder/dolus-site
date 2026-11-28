@@ -50,3 +50,29 @@ header{view-transition-name:site-header}
 @media(prefers-reduced-motion:reduce){
   ::view-transition-new(profile-content){animation:none}
 }
+
+.glass-shader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 180ms ease-out}
+.window[data-shader]::before{opacity:0}
+.window[data-lit] .glass-shader{opacity:1}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .choices button{transition:background-color 160ms ease-out,border-color 160ms ease-out,color 160ms ease-out,transform 150ms ease-out}
+  .choices button:hover{transform:translateY(-2px)}
+  .choices button:active{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){.glass-shader{display:none;transition:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .plain h2{position:relative;display:table;padding-bottom:10px}
+  .plain h2::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transform:scaleX(.12);transform-origin:left}
+  .plain h2[data-revealed]::after{animation:heading-sweep 720ms ease-out both}
+  @keyframes heading-sweep{0%{opacity:0;transform:scaleX(.12)}35%{opacity:.9}100%{opacity:.48;transform:scaleX(1)}}
+}
+@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
+  .plain{position:relative;isolation:isolate}
+  .plain::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(290px circle at var(--text-light-x,50%) var(--text-light-y,50%),#f0ad871c,transparent 100%);opacity:0;transition:opacity 210ms ease-out}
+  .plain[data-text-lit]::before{opacity:1}
+  .feature,.flow>li,.boundary-list>div,.command{transition:transform 160ms ease-out,border-color 160ms ease-out,background-color 160ms ease-out}
+  .feature:hover,.flow>li:hover,.boundary-list>div:hover,.command:hover{transform:translateX(4px);border-color:#f0ad8799;background-color:#f0ad870a}
+  .feature h3,.flow strong,.boundary-list dt{transition:color 160ms ease-out}
+  .feature:hover h3,.flow>li:hover strong,.boundary-list>div:hover dt{color:var(--accent)}
+}

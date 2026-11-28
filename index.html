@@ -69,6 +69,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     entries.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;
       observer.unobserve(target);
+      if (!reducedMotion.matches) target.dataset.revealed = "";
       playOnce(target, sectionReveal, 240);
     });
   }, { threshold: 0.25 });
@@ -136,4 +137,30 @@ activityPanel.addEventListener("pointermove", event => {
   activityPanel.dataset.lit = "";
 });
 activityPanel.addEventListener("pointerleave", () => delete activityPanel.dataset.lit);
-</script></body></html>
+
+const hoverMotion = matchMedia("(any-hover: hover) and (any-pointer: fine)");
+document.querySelectorAll("section.plain").forEach(section => {
+  let spotlightFrame = 0;
+  let cursor;
+  function stopSpotlight() {
+    if (spotlightFrame) cancelAnimationFrame(spotlightFrame);
+    spotlightFrame = 0;
+    delete section.dataset.textLit;
+  }
+  section.addEventListener("pointermove", event => {
+    if (reducedMotion.matches || !hoverMotion.matches || event.pointerType === "touch") return;
+    cursor = [event.clientX, event.clientY];
+    if (spotlightFrame) return;
+    spotlightFrame = requestAnimationFrame(() => {
+      spotlightFrame = 0;
+      const bounds = section.getBoundingClientRect();
+      section.style.setProperty("--text-light-x", (cursor[0] - bounds.left) + "px");
+      section.style.setProperty("--text-light-y", (cursor[1] - bounds.top) + "px");
+      section.dataset.textLit = "";
+    });
+  });
+  section.addEventListener("pointerleave", stopSpotlight);
+  reducedMotion.addEventListener("change", stopSpotlight);
+  hoverMotion.addEventListener("change", stopSpotlight);
+});
+</script><script type="module" src="./glass-shader.js"></script></body></html>
