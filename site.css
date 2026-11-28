@@ -76,3 +76,7 @@ header{view-transition-name:site-header}
   .feature h3,.flow strong,.boundary-list dt{transition:color 160ms ease-out}
   .feature:hover h3,.flow>li:hover strong,.boundary-list>div:hover dt{color:var(--accent)}
 }
+.flow .credit-names{display:flex;flex-wrap:wrap;gap:.35rem 1rem;min-width:0;margin-top:.35rem}
+.credit-names>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.profile:has(.credit-names) .profile-details{min-width:0}
+@media(max-width:760px){.profile:has(.credit-names){grid-template-columns:minmax(0,1fr)}}
