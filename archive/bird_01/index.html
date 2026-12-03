@@ -15,7 +15,6 @@
     .archive-file summary { cursor: pointer; overflow-wrap: anywhere; }
     .archive-file h2 { margin: 0; font-size: 1rem; color: #eed3a0; overflow-wrap: anywhere; }
     .archive-status { display: block; font-size: .875rem; margin-top: .35rem; }
-    .archive-mask { display: block; margin-top: .8rem; width: min(100%, 20rem); height: 2rem; border-radius: .2rem; background: repeating-conic-gradient(#3c424a 0% 25%, #676359 0% 50%) 0 0 / 1.25rem 1.25rem; }
   </style>
 </head>
 <body>
@@ -45,10 +44,40 @@
       <p>提交者：小吳<br>狀態：已退回<br>退回原因：內容與既有紀錄不符。</p>
       <p>原始版本：已封存。<br>修改後版本：已接受。<br>修改者：未知。</p>
     </details>
-    <section class="archive-file"><h2>04｜PRIVATE.txt — 私人備忘錄</h2><span class="archive-status">內容已遮蔽</span><span class="archive-mask" aria-hidden="true"></span></section>
-    <section class="archive-file"><h2>05｜UNSENT.msg — 未寄出的訊息</h2><span class="archive-status">內容已遮蔽</span><span class="archive-mask" aria-hidden="true"></span></section>
-    <section class="archive-file"><h2>06｜LAST_SESSION.log — 最後一次私人對話</h2><span class="archive-status">內容已遮蔽</span><span class="archive-mask" aria-hidden="true"></span></section>
-    <section class="archive-file"><h2>07｜PERMISSIONS.log — 權限異動紀錄</h2><span class="archive-status">內容已遮蔽</span><span class="archive-mask" aria-hidden="true"></span></section>
+    <details class="archive-file">
+      <summary>04｜PRIVATE.txt — 私人備忘錄<span class="archive-status">可直接閱覽</span></summary>
+      <p>我最近發現一件很奇怪的事情。</p>
+      <p>妹妹好像不只在觀察 XU。</p>
+      <p>有些我沒有提交的報告，她也知道內容。</p>
+      <p>我甚至還沒把訊息送出去，她就知道我想說什麼。</p>
+      <p>所以到底誰才是被觀察的人？</p>
+    </details>
+    <details class="archive-file">
+      <summary>05｜UNSENT.msg — 未寄出的訊息<span class="archive-status">可直接閱覽</span></summary>
+      <p>寄件者：小吳<br>收件者：XU<br>傳送狀態：未送出</p>
+      <p>之前跟你說的那些事情是真的。</p>
+      <p>我本來以為只要不再幫她就沒事了。</p>
+      <p>如果之後有人突然跑來問我的事情，你不要太相信他。</p>
+      <p>還有。</p>
+      <p>對不起。</p>
+    </details>
+    <details class="archive-file">
+      <summary>06｜LAST_SESSION.log — 最後一次私人對話<span class="archive-status">可直接閱覽</span></summary>
+      <p>妹妹：你跟洋娃娃說了什麼？</p>
+      <p>小吳：沒什麼。</p>
+      <p>妹妹：你知道我不喜歡別人騙我吧。</p>
+      <p>小吳：我只是覺得她有權利知道。</p>
+      <p>妹妹：可是你答應過我的。</p>
+      <p>小吳：我不想再幫你了。</p>
+      <p>妹妹：這樣啊。</p>
+      <p>妹妹：那你也不用繼續當小鳥了。</p>
+      <p>妹妹：花園裡剛好還有一個空位呢。</p>
+    </details>
+    <details class="archive-file">
+      <summary>07｜PERMISSIONS.log — 權限異動紀錄<span class="archive-status">可直接閱覽</span></summary>
+      <p><code>USER：小吳<br>PREVIOUS_ROLE：BIRD<br>CURRENT_ROLE：DOLL<br>BIRD_PERMISSION：REVOKED<br>COLLECTION_ID：002<br>EXECUTOR：DOLOS<br>STATUS：COMPLETED</code></p>
+      <p>系統備註：第二個洋娃娃已完成登記。</p>
+    </details>
   </div>
 </main>
 </body>
