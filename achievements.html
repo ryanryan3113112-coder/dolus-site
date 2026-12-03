@@ -21,6 +21,13 @@
     .achievement dd { margin: 0; display: grid; color: var(--muted); font-size: .875rem; }
     .achievement-name { color: var(--title-color); display: inline-block; line-height: 1.45; }
     .achievement-state { color: var(--muted); font-size: .8125rem; }
+    .achievement-mosaic {
+      display: inline-block;
+      width: 2.2em;
+      height: .85em;
+      background: repeating-conic-gradient(#434d5b 0% 25%, #697586 0% 50%) 0 0 / .45em .45em;
+      border-radius: .08em;
+    }
     .achievement-favor { --title-color: #ffc3cd; }
     .achievement-favor .achievement-name {
       font-family: "DFKai-SB", "KaiTi", "Noto Serif TC", serif;
@@ -70,7 +77,7 @@
       <dd><span>已解鎖人</span><strong class="achievement-unlocker">小沙沙</strong></dd>
     </div>
     <div class="achievement achievement-tomorrow">
-      <dt><strong class="achievement-name">救贖</strong><small class="achievement-state">未解鎖</small></dt>
+      <dt><strong class="achievement-name"><span class="achievement-mosaic" role="img" aria-label="成就名稱已遮蔽"></span></strong><small class="achievement-state">未解鎖</small></dt>
       <dd><span>已解鎖人</span><span>—</span></dd>
     </div>
   </dl>
