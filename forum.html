@@ -14,12 +14,12 @@
     .forum-heading, .forum-unlock { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
     .forum-heading { justify-content: space-between; }
     .forum-unlock input { max-width: 100%; padding: .5rem; font: inherit; }
-    #private-forum[hidden] { display: none; }
+    #private-forum[hidden], #private-record-003[hidden] { display: none; }
     .forum-page { padding-block: clamp(2rem, 6vw, 4.5rem); }
     .forum-heading h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 0; }
     .forum-page #unlock-message { margin-block: .75rem; }
     .forum-page #unlock-message:empty { margin: 0; }
-    .forum-page #private-forum, .forum-page .public-record { max-width: 49rem; margin: 1.25rem auto 0; }
+    .forum-page #private-forum, .forum-page #private-record-003, .forum-page .public-record { max-width: 49rem; margin: 1.25rem auto 0; }
     .record { padding: clamp(1rem, 4vw, 2rem); }
     .record dl { margin: 0; }
     .record dt { color: #f3d2b9; font-size: .875rem; font-weight: 700; }
@@ -30,7 +30,6 @@
     .record time::before, .record time::after { content: ""; flex: 1; border-top: 1px solid #ffffff24; }
     .record .redacted { width: min(100%, 22rem); height: 2.4rem; background: repeating-conic-gradient(#343c48 0% 25%, #485260 0% 50%) 0 0 / 1.5rem 1.5rem; }
     .record .redacted.short { width: min(78%, 16rem); }
-    #private-forum > .window + .window { margin-top: 1.25rem; }
     .masked-name {
       display: inline-block; width: 2em; height: .9em; vertical-align: -.04em;
       background: repeating-conic-gradient(#343c48 0% 25%, #596574 0% 50%) 0 0 / .55em .55em;
@@ -73,7 +72,8 @@
         </dl>
       </div>
     </section>
-    <section class="window" aria-labelledby="record-003">
+    </div>
+    <section id="private-record-003" class="window" aria-labelledby="record-003" hidden>
       <div class="bar"><strong id="record-003">私人對話</strong><span>紀錄 003</span></div>
       <div class="window-content record">
         <time datetime="2024-04-22T02:07">2024/04/22　02:07</time>
@@ -92,7 +92,6 @@
         </dl>
       </div>
     </section>
-    </div>
     <section class="window public-record" aria-labelledby="record-002">
       <div class="bar"><strong id="record-002">私人對話</strong><span>紀錄 002</span></div>
       <div class="window-content record">
@@ -120,6 +119,7 @@
   const password = document.getElementById("forum-password");
   const message = document.getElementById("unlock-message");
   const privateForum = document.getElementById("private-forum");
+  const privateRecord003 = document.getElementById("private-record-003");
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (password.value.trim() === "HELP") {
@@ -140,16 +140,16 @@
       }, 3000);
       return;
     }
-    if (password.value.trim() !== "DOLUS") {
+    const code = password.value.trim();
+    const record = code === "DOLUS" ? privateForum : code === "mother" ? privateRecord003 : null;
+    if (!record) {
       message.textContent = "密碼不正確。";
       password.select();
       return;
     }
     form.reset();
-    form.hidden = true;
-    form.style.display = "none";
-    privateForum.hidden = false;
-    message.textContent = "私人論壇已解鎖。";
+    record.hidden = false;
+    message.textContent = code === "mother" ? "紀錄 003 已解鎖。" : "紀錄 001 已解鎖。";
   });
 </script>
 </body>
