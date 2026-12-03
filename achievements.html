@@ -54,10 +54,10 @@
     }
     .achievement-tomorrow {
       --title-color: #b8d8f5;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto minmax(8rem, 25%);
     }
     .achievement-tomorrow > dd { display: contents; }
-    .achievement-tomorrow .unlock-details { display: grid; gap: .35rem; justify-self: end; }
+    .achievement-tomorrow .unlock-details { display: grid; gap: .35rem; justify-self: start; }
     .garden-toggle {
       justify-self: center; cursor: pointer; font: inherit; color: var(--title-color);
       padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: transparent;
@@ -95,9 +95,9 @@
     @media (max-width: 530px) {
       .achievement { grid-template-columns: minmax(0,1fr); }
       .achievement dd { display: flex; flex-wrap: wrap; gap: .65rem; }
-      .achievement-tomorrow { grid-template-columns: minmax(0, 1fr) auto; }
-      .achievement-tomorrow dt { grid-column: 1 / -1; }
+      .achievement-tomorrow { grid-template-columns: minmax(0, 1fr); }
       .achievement-tomorrow > dd { display: contents; }
+      .achievement-tomorrow .unlock-details { display: flex; flex-wrap: wrap; gap: .65rem; }
       .garden-toggle { grid-column: 1 / -1; grid-row: 3; }
     }
   </style>
