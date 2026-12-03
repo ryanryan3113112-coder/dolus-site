@@ -34,6 +34,9 @@
       display: inline-block; width: 2em; height: .9em; vertical-align: -.04em;
       background: repeating-conic-gradient(#343c48 0% 25%, #596574 0% 50%) 0 0 / .55em .55em;
     }
+    .record-messages { display: grid; gap: .5rem; margin: .35rem 0 0; padding: 0; list-style: none; }
+    .record-messages li { width: fit-content; max-width: 100%; padding: .55rem .85rem; background: #ffffff0a; border-radius: 0 .75rem .75rem .75rem; }
+    #private-record-003 .record dd { width: auto; padding: 0; background: none; }
     .record dl:last-child dd:last-child { margin-bottom: 0; }
   </style>
 </head>
@@ -79,16 +82,16 @@
         <time datetime="2024-04-22T02:07">2024/04/22　02:07</time>
         <dl>
           <dt>吳</dt>
-          <dd>
-            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，你怎麼知道我跟她講了？</p>
-            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，她應該沒有跟別人說吧？</p>
-            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，等等。<br>妳看得到我跟她的聊天紀錄？</p>
-            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳不是說只有她的嗎？<br>妳之前答應過我的。</p>
-            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，我只是想讓她知道而已。<br>這樣有什麼錯？</p>
-            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳真的要這樣嗎？<br>不要鬧了好不好。</p>
-            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳到底存了我多少東西？</p>
-            <p>回答我。</p>
-          </dd>
+          <dd><ul class="record-messages">
+            <li><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，你怎麼知道我跟她講了？</li>
+            <li><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，她應該沒有跟別人說吧？</li>
+            <li><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，等等。<br>妳看得到我跟她的聊天紀錄？</li>
+            <li><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳不是說只有她的嗎？<br>妳之前答應過我的。</li>
+            <li><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，我只是想讓她知道而已。<br>這樣有什麼錯？</li>
+            <li><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳真的要這樣嗎？<br>不要鬧了好不好。</li>
+            <li><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳到底存了我多少東西？</li>
+            <li>回答我。</li>
+          </ul></dd>
         </dl>
       </div>
     </section>
