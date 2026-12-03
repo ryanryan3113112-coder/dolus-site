@@ -21,12 +21,17 @@
     .achievement dd { margin: 0; display: grid; color: var(--muted); font-size: .875rem; }
     .achievement-name { color: var(--title-color); display: inline-block; line-height: 1.45; }
     .achievement-state { color: var(--muted); font-size: .8125rem; }
-    .achievement-mosaic {
-      display: inline-block;
-      width: 2.2em;
-      height: .85em;
+    .achievement.achievement-mosaic {
+      min-height: 7rem;
       background: repeating-conic-gradient(#434d5b 0% 25%, #697586 0% 50%) 0 0 / .45em .45em;
-      border-radius: .08em;
+      background-size: 2rem 2rem;
+    }
+    .achievement-mosaic > dt, .achievement-mosaic > dd {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
     .achievement-favor { --title-color: #ffc3cd; }
     .achievement-favor .achievement-name {
@@ -76,9 +81,9 @@
       <dt><strong class="achievement-name">洋娃娃</strong><em class="achievement-state">她從未知道，自己曾是誰的收藏品。</em><small class="achievement-state">已解鎖</small></dt>
       <dd><span>已解鎖人</span><strong class="achievement-unlocker">小沙沙</strong></dd>
     </div>
-    <div class="achievement achievement-tomorrow">
-      <dt><strong class="achievement-name"><span class="achievement-mosaic" role="img" aria-label="成就名稱已遮蔽"></span></strong><small class="achievement-state">未解鎖</small></dt>
-      <dd><span>已解鎖人</span><span>—</span></dd>
+    <div class="achievement achievement-mosaic">
+      <dt>成就三</dt>
+      <dd>未解鎖，整張卡片已遮蔽</dd>
     </div>
   </dl>
 </main>
