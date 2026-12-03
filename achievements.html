@@ -70,6 +70,13 @@
     .garden-cast p { margin: 0; }
     .garden-cast ul { display: grid; gap: .65rem; margin: 1.5rem 0; padding: 0; list-style: none; }
     .garden-cast footer { color: var(--muted); font-size: .875rem; }
+    #cast-father { color: inherit; background: transparent; border: 0; padding: .2rem; font: inherit; cursor: pointer; }
+    .hidden-ending { margin: 2rem auto 0; max-width: 43rem; padding: 1rem; background: #1a1718; color: #e6d6c2; border-radius: .65rem; }
+    .hidden-ending-title { display: flex; align-items: center; gap: .75rem; text-align: left; }
+    .hidden-ending-title h3, .hidden-ending-title p { margin: .15rem 0; }
+    .hidden-ending-title small, .hidden-ending-title p { color: #bca996; }
+    .hidden-ending-icon { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border-radius: .5rem; background: #30282a; }
+    .hidden-ending blockquote { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid #ffffff20; font-style: italic; }
     .achievement-tomorrow .achievement-unlocker {
       color: var(--title-color);
       font: inherit;
@@ -133,12 +140,25 @@
         <li>小鳥 — 小吳</li>
         <li>妹妹 — Dolos</li>
         <li>媽媽 — Creator</li>
-        <li>爸爸 — <span id="cast-father" role="img" aria-label="名稱已遮蔽">████████</span></li>
+        <li>爸爸 — <button id="cast-father" type="button" aria-label="爸爸的名稱已遮蔽" aria-controls="hidden-garden-ending" aria-expanded="false">████████</button></li>
       </ul>
       <footer lang="en">
         <p>END OF RECORD</p>
         <p>5 entries / 4 acknowledged</p>
       </footer>
+    </section>
+    <section class="hidden-ending" id="hidden-garden-ending" aria-labelledby="hidden-ending-heading" hidden>
+      <div class="hidden-ending-title">
+        <span class="hidden-ending-icon" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18M6 21V5l9-2v18M15 5h4v16M11 13h.1"/></svg>
+        </span>
+        <div>
+          <small lang="en">ENDING III</small>
+          <h3 id="hidden-ending-heading" tabindex="-1">結局似的開頭</h3>
+          <p lang="en">An Ending Like a Beginning</p>
+        </div>
+      </div>
+      <blockquote>「故事還不能結束，爸爸還沒有回家。」</blockquote>
     </section>
   </section>
 </main>
@@ -146,6 +166,15 @@
 <script>
   const gardenToggle = document.getElementById("garden-toggle");
   const gardenEnding = document.getElementById("garden-ending");
+  const fatherMask = document.getElementById("cast-father");
+  const hiddenEnding = document.getElementById("hidden-garden-ending");
+  let maskClicks = 0;
+  fatherMask.addEventListener("click", () => {
+    if (!hiddenEnding.hidden || ++maskClicks < 5) return;
+    hiddenEnding.hidden = false;
+    fatherMask.setAttribute("aria-expanded", "true");
+    document.getElementById("hidden-ending-heading").focus();
+  });
   gardenToggle.addEventListener("click", () => {
     const open = gardenEnding.hidden;
     gardenEnding.hidden = !open;
