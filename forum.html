@@ -30,6 +30,11 @@
     .record time::before, .record time::after { content: ""; flex: 1; border-top: 1px solid #ffffff24; }
     .record .redacted { width: min(100%, 22rem); height: 2.4rem; background: repeating-conic-gradient(#343c48 0% 25%, #485260 0% 50%) 0 0 / 1.5rem 1.5rem; }
     .record .redacted.short { width: min(78%, 16rem); }
+    #private-forum > .window + .window { margin-top: 1.25rem; }
+    .masked-name {
+      display: inline-block; width: 2em; height: .9em; vertical-align: -.04em;
+      background: repeating-conic-gradient(#343c48 0% 25%, #596574 0% 50%) 0 0 / .55em .55em;
+    }
     .record dl:last-child dd:last-child { margin-bottom: 0; }
   </style>
 </head>
@@ -65,6 +70,25 @@
         <dl>
           <dt>吳</dt>
           <dd><p>我覺得你有點太超過了。</p><p>我覺得這不是個好主意 我會考慮退出...</p></dd>
+        </dl>
+      </div>
+    </section>
+    <section class="window" aria-labelledby="record-003">
+      <div class="bar"><strong id="record-003">私人對話</strong><span>紀錄 003</span></div>
+      <div class="window-content record">
+        <time datetime="2024-04-22T02:07">2024/04/22　02:07</time>
+        <dl>
+          <dt>吳</dt>
+          <dd>
+            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，你怎麼知道我跟她講了？</p>
+            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，她應該沒有跟別人說吧？</p>
+            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，等等。<br>妳看得到我跟她的聊天紀錄？</p>
+            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳不是說只有她的嗎？<br>妳之前答應過我的。</p>
+            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，我只是想讓她知道而已。<br>這樣有什麼錯？</p>
+            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳真的要這樣嗎？<br>不要鬧了好不好。</p>
+            <p><span class="masked-name" role="img" aria-label="名稱已遮蔽"></span>，妳到底存了我多少東西？</p>
+            <p>回答我。</p>
+          </dd>
         </dl>
       </div>
     </section>
