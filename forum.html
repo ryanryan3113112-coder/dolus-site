@@ -6,6 +6,13 @@
   <title>論壇｜多洛斯 DOLUS</title>
   <link rel="stylesheet" href="./site.css">
   <style>
+    #xu-chat { max-width: 44rem; margin-inline: auto; }
+    #xu-chat[hidden], #forum-content[hidden] { display: none; }
+    .xu-thread { max-height: min(60vh, 34rem); overflow: auto; padding: .25rem; }
+    .xu-line { width: fit-content; max-width: 88%; margin: .45rem 0; padding: .55rem .85rem; border-radius: .65rem; background: #ffffff0a; overflow-wrap: anywhere; }
+    .xu-line.player { margin-inline-start: auto; background: #ffffff18; }
+    .xu-choices { display: grid; gap: .5rem; margin-top: 1rem; }
+    .xu-choices .button { text-align: left; white-space: normal; cursor: pointer; }
     #help-scene[hidden] { display: none; }
     #help-scene { min-height: 65vh; display: grid; place-items: center; color: #ff5252; }
     #help-scene strong { font-size: clamp(3rem, 12vw, 8rem); }
@@ -42,7 +49,7 @@
 </head>
 <body><header><nav class="wrap" aria-label="主選單"><a class="brand" href="./">DOLUS<span>.</span></a><div class="links"><a href="./#features">自主社交</a><a href="./#decisions">她怎麼判斷</a><a href="./#boundaries">社交界線</a><a href="./#use">控制台</a><a href="./#modules">模組設計</a><a href="./#voice">語音計畫</a><a href="./achievements.html">成就</a><a href="./credits.html">感謝名單</a><a href="./profile.html">自我介紹</a><a href="./forum.html" aria-current="page">論壇</a></div></nav></header>
 <main class="plain forum-page">
-  <div class="wrap">
+  <div id="forum-content" class="wrap">
     <p class="kicker">多洛斯 DOLUS</p>
     <div class="forum-heading">
       <h1>論壇</h1>
@@ -133,6 +140,15 @@
       </div>
     </section>
   </div>
+  <div class="wrap">
+    <section id="xu-chat" class="window" aria-labelledby="xu-heading" hidden>
+      <div class="bar"><strong id="xu-heading" tabindex="-1">XU</strong></div>
+      <div class="window-content">
+        <div id="xu-thread" class="xu-thread" role="log" aria-label="聊天室對話"></div>
+        <div id="xu-choices" class="xu-choices" aria-label="回覆選項"></div>
+      </div>
+    </section>
+  </div>
 </main>
 <footer><div class="wrap">多洛斯 DOLUS</div></footer>
 <div id="help-scene" role="status" hidden><strong>救我</strong></div>
@@ -142,6 +158,92 @@
   const message = document.getElementById("unlock-message");
   const privateForum = document.getElementById("private-forum");
   const privateRecord003 = document.getElementById("private-record-003");
+  const forumContent = document.getElementById("forum-content");
+  const xuChat = document.getElementById("xu-chat");
+  const xuHeading = document.getElementById("xu-heading");
+  const xuThread = document.getElementById("xu-thread");
+  const xuChoices = document.getElementById("xu-choices");
+  const xuNodes = {
+    start: {
+      lines: ["你好？", "請問你是？"],
+      choices: [["你認識小吳嗎？", "wu"], ["之前好像有看過你", "seen"], ["你好 打擾一下", "hello"]],
+    },
+    seen: {
+      lines: ["蛤 在哪裡", "你是不是認錯人了"],
+      choices: [["你之前是不是跟小吳很好？", "wu"]],
+    },
+    hello: {
+      lines: ["怎麼了嗎"],
+      choices: [["想問一下小吳的事情", "wu"]],
+    },
+    wu: {
+      lines: ["認識啊", "怎麼突然問這個", "你也是他朋友嗎"],
+      choices: [["算是吧 你們最近還有聯絡嗎", "contact"], ["他之前有跟你提過什麼奇怪的事情嗎", "secret"]],
+    },
+    contact: {
+      lines: ["最近比較少", "密他也沒什麼回", "可能在忙吧 我也不知道"],
+      choices: [["他之前有跟你說過什麼嗎", "secret"], ["你不覺得有點奇怪嗎", "strange"]],
+    },
+    secret: {
+      lines: ["有是有啦", "之前突然跟我說有人很關注我的事情", "可是問他是誰他又不講", "後來我就沒再問了"],
+      choices: [["那你相信他嗎？", "belief"], ["他有跟你說那個人是誰嗎？", "identity"], ["你最近有遇到什麼奇怪的事情嗎？", "strange"]],
+    },
+    belief: {
+      lines: ["一半一半吧", "他平常也會亂講一些有的沒的", "而且我又沒有證據"],
+      choices: [["原來如此 那沒事了", "end"], ["他沒有再跟你提過嗎？", "identity"]],
+    },
+    identity: {
+      lines: ["沒有啊", "我問過好幾次了", "你是不是知道什麼？"],
+      choices: [["沒有 只是突然想到", "end"], ["我也不太確定 所以才來問你", "unsure"]],
+    },
+    strange: {
+      lines: ["還好吧", "最近跟平常差不多啊", "你們怎麼都問這種問題"],
+      choices: [["沒事啦 隨便問問", "end"], ["小吳之前也是這樣問你的嗎？", "secret"]],
+    },
+    unsure: {
+      lines: ["喔喔", "如果你有聯絡到他 再幫我問一下好了"],
+      choices: [["好 有消息再跟你說", "end"]],
+    },
+    end: { lines: ["好喔", "那先這樣 我等等還有事", "掰掰"], choices: [] },
+  };
+
+  function appendXuLine(text, speaker) {
+    const line = document.createElement("p");
+    line.className = speaker === "你" ? "xu-line player" : "xu-line";
+    line.textContent = text;
+    line.setAttribute("aria-label", speaker + "：" + text);
+    xuThread.append(line);
+  }
+
+  function addXuChoice(text, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button";
+    button.textContent = text;
+    button.addEventListener("click", onClick);
+    xuChoices.append(button);
+  }
+
+  function showXuNode(id) {
+    const node = xuNodes[id];
+    xuChoices.replaceChildren();
+    node.lines.forEach((line) => appendXuLine(line, "XU"));
+    node.choices.forEach(([text, next]) => addXuChoice(text, () => {
+      appendXuLine(text, "你");
+      showXuNode(next);
+    }));
+    if (id === "end") {
+      appendXuLine("對方已離線。", "系統");
+      addXuChoice("返回私人論壇", () => {
+        xuChat.hidden = true;
+        forumContent.hidden = false;
+        password.focus();
+      });
+    }
+    xuThread.scrollTop = xuThread.scrollHeight;
+    if (id !== "start") xuChoices.firstElementChild?.focus({ preventScroll: true });
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (password.value.trim() === "HELP") {
@@ -163,6 +265,16 @@
       return;
     }
     const code = password.value.trim();
+    if (code === "XU") {
+      form.reset();
+      message.textContent = "";
+      forumContent.hidden = true;
+      xuChat.hidden = false;
+      xuThread.replaceChildren();
+      showXuNode("start");
+      xuHeading.focus();
+      return;
+    }
     const record = code === "DOLUS" ? privateForum : code === "mother" ? privateRecord003 : null;
     if (!record) {
       message.textContent = "密碼不正確。";
