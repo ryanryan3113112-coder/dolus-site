@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>論壇｜多洛斯 DOLUS</title>
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    #help-scene[hidden] { display: none; }
+    #help-scene { min-height: 65vh; display: grid; place-items: center; color: #ff5252; }
+    #help-scene strong { font-size: clamp(3rem, 12vw, 8rem); }
+    .help-active nav a, .help-active nav a span { color: #ff5252 !important; }
+    .help-active main, .help-active footer { display: none; }
+    .forum-heading, .forum-unlock { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+    .forum-heading { justify-content: space-between; }
+    .forum-unlock input { max-width: 100%; padding: .5rem; font: inherit; }
+    #private-forum[hidden] { display: none; }
+    .forum-page { padding-block: clamp(2rem, 6vw, 4.5rem); }
+    .forum-heading h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 0; }
+    .forum-page #unlock-message { margin-block: .75rem; }
+    .forum-page #unlock-message:empty { margin: 0; }
+    .forum-page #private-forum, .forum-page .public-record { max-width: 49rem; margin: 1.25rem auto 0; }
+    .record { padding: clamp(1rem, 4vw, 2rem); }
+    .record dl { margin: 0; }
+    .record dt { color: #f3d2b9; font-size: .875rem; font-weight: 700; }
+    .record dd { width: fit-content; max-width: 100%; margin: .35rem 0 1.15rem; padding: .65rem .9rem; border-radius: 0 .75rem .75rem .75rem; background: #ffffff0a; line-height: 1.6; overflow-wrap: anywhere; }
+    .record dd p { margin: 0; }
+    .record dd p + p { margin-top: .35rem; }
+    .record time { display: flex; align-items: center; gap: .75rem; margin: 0 0 1rem; font-size: .875rem; color: #bbc6d2; }
+    .record time::before, .record time::after { content: ""; flex: 1; border-top: 1px solid #ffffff24; }
+    .record .redacted { width: min(100%, 22rem); height: 2.4rem; background: repeating-conic-gradient(#343c48 0% 25%, #485260 0% 50%) 0 0 / 1.5rem 1.5rem; }
+    .record .redacted.short { width: min(78%, 16rem); }
+    .record dl:last-child dd:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body><header><nav class="wrap" aria-label="主選單"><a class="brand" href="./">DOLUS<span>.</span></a><div class="links"><a href="./#features">自主社交</a><a href="./#decisions">她怎麼判斷</a><a href="./#boundaries">社交界線</a><a href="./#use">控制台</a><a href="./#modules">模組設計</a><a href="./#voice">語音計畫</a><a href="./achievements.html">成就</a><a href="./credits.html">感謝名單</a><a href="./profile.html">自我介紹</a><a href="./forum.html" aria-current="page">論壇</a></div></nav></header>
+<main class="plain forum-page">
+  <div class="wrap">
+    <p class="kicker">多洛斯 DOLUS</p>
+    <div class="forum-heading">
+      <h1>論壇</h1>
+      <form class="forum-unlock" id="forum-unlock">
+        <label for="forum-password">私人論壇密碼</label>
+        <input id="forum-password" type="password" required>
+        <button class="button" type="submit">解鎖</button>
+      </form>
+    </div>
+    <p id="unlock-message" role="status"></p>
+    <div id="private-forum" hidden>
+    <section class="window" aria-labelledby="topics">
+      <div class="bar"><strong id="topics">私人對話</strong><span>紀錄 001</span></div>
+      <div class="window-content record">
+        <time datetime="23:41">23:41</time>
+        <dl>
+          <dt>妹妹</dt>
+          <dd class="redacted" aria-label="內容已遮蔽"></dd>
+          <dt>吳</dt>
+          <dd>她今天沒跟我說什麼欸。</dd>
+          <dt>妹妹</dt>
+          <dd class="redacted short" aria-label="內容已遮蔽"></dd>
+          <dt>吳</dt>
+          <dd><p>你怎麼連這個都知道？</p><p>她應該沒跟你講過吧。</p></dd>
+        </dl>
+        <time class="next-day" datetime="00:13">隔日 00:13</time>
+        <dl>
+          <dt>吳</dt>
+          <dd><p>我覺得你有點太超過了。</p><p>我覺得這不是個好主意 我會考慮退出...</p></dd>
+        </dl>
+      </div>
+    </section>
+    </div>
+    <section class="window public-record" aria-labelledby="record-002">
+      <div class="bar"><strong id="record-002">私人對話</strong><span>紀錄 002</span></div>
+      <div class="window-content record">
+        <time datetime="00:28">00:28</time>
+        <dl>
+          <dt>吳</dt><dd>欸 我有件事想跟你說</dd>
+          <dt>XU</dt><dd>怎麼了</dd>
+          <dt>吳</dt><dd>你最近有沒有覺得哪裡怪怪的</dd>
+          <dt>XU</dt><dd>什麼意思</dd>
+          <dt>吳</dt><dd>我不能跟你說太多 但是你要小心一點 最近 有人在監視你</dd>
+          <dt>XU</dt><dd>誰？</dd>
+          <dt>吳</dt><dd><p>我不知道該怎麼跟你解釋</p><p>反正你最近小心一點</p></dd>
+          <dt>XU</dt><dd>你不要嚇我欸</dd>
+          <dt>吳</dt><dd><p>對不起</p><p>有些事情我應該早點告訴你的</p></dd>
+        </dl>
+        <p class="next-day">後續紀錄缺失</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">多洛斯 DOLUS</div></footer>
+<div id="help-scene" role="status" hidden><strong>救我</strong></div>
+<script>
+  const form = document.getElementById("forum-unlock");
+  const password = document.getElementById("forum-password");
+  const message = document.getElementById("unlock-message");
+  const privateForum = document.getElementById("private-forum");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (password.value.trim() === "HELP") {
+      const scene = document.getElementById("help-scene");
+      const labels = [...document.querySelectorAll("nav a")].map((link) => [link, [...link.childNodes]]);
+      const title = document.title;
+      labels.forEach(([link]) => { link.textContent = "救我"; });
+      document.title = "救我";
+      document.body.classList.add("help-active");
+      scene.hidden = false;
+      form.reset();
+      window.setTimeout(() => {
+        labels.forEach(([link, nodes]) => link.replaceChildren(...nodes));
+        document.title = title;
+        document.body.classList.remove("help-active");
+        scene.hidden = true;
+        password.focus();
+      }, 3000);
+      return;
+    }
+    if (password.value.trim() !== "DOLUS") {
+      message.textContent = "密碼不正確。";
+      password.select();
+      return;
+    }
+    form.reset();
+    form.hidden = true;
+    form.style.display = "none";
+    privateForum.hidden = false;
+    message.textContent = "私人論壇已解鎖。";
+  });
+</script>
+</body>
+</html>
