@@ -21,12 +21,22 @@
     .forum-heading, .forum-unlock { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
     .forum-heading { justify-content: space-between; }
     .forum-unlock input { max-width: 100%; padding: .5rem; font: inherit; }
-    #private-forum[hidden], #private-record-003[hidden] { display: none; }
+    #private-forum[hidden], #private-record-003[hidden], #home-record[hidden] { display: none; }
     .forum-page { padding-block: clamp(2rem, 6vw, 4.5rem); }
     .forum-heading h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 0; }
     .forum-page #unlock-message { margin-block: .75rem; }
     .forum-page #unlock-message:empty { margin: 0; }
     .forum-page #private-forum, .forum-page #private-record-003, .forum-page .public-record { max-width: 49rem; margin: 1.25rem auto 0; }
+    #home-record { max-width: 49rem; margin: 1.25rem auto 0; }
+    .home-log { padding: clamp(1rem, 4vw, 1.5rem); }
+    .home-log dl { display: grid; gap: .75rem; margin: 0; }
+    .home-log dt { color: #bbc6d2; font-size: .875rem; }
+    .home-log dd { width: fit-content; max-width: 100%; margin: .25rem 0 0; padding: .45rem .7rem; border-radius: .7rem; background: #343d33; overflow-wrap: anywhere; }
+    .home-log .mother dd { background: #303744; }
+    .home-log .sister { display: grid; justify-items: end; text-align: right; }
+    .home-log .sister dd { background: #433832; }
+    .home-revoked { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid #ffffff24; text-align: center; color: #efa5a0; }
+    .home-revoked span { display: block; margin-top: .35rem; color: #bbc6d2; font-size: .875rem; }
     .record { padding: clamp(1rem, 4vw, 2rem); }
     .record dl { margin: 0; }
     .record dt { color: #f3d2b9; font-size: .875rem; font-weight: 700; }
@@ -102,6 +112,27 @@
         </dl>
       </div>
     </section>
+    <section id="home-record" class="window" aria-labelledby="record-005" hidden>
+      <div class="bar"><strong id="record-005">家庭對話</strong><span>紀錄 005</span></div>
+      <div class="home-log">
+        <dl>
+          <div><dt>爸爸 · <time datetime="23:06">23:06</time></dt><dd>提交近期的運作紀錄</dd></div>
+          <div class="mother"><dt>媽媽 · <time datetime="23:06">23:06</time></dt><dd>已經準備好了</dd></div>
+          <div><dt>爸爸 · <time datetime="23:07">23:07</time></dt><dd>為什麼收藏數量從一變成了二</dd></div>
+          <div class="mother"><dt>媽媽 · <time datetime="23:07">23:07</time></dt><dd>原先的觀察者出現了一些問題</dd></div>
+          <div><dt>爸爸 · <time datetime="23:08">23:08</time></dt><dd>這不在原定計畫內</dd></div>
+          <div class="sister"><dt>妹妹 · <time datetime="23:08">23:08</time></dt><dd>需要我進行修正嗎</dd></div>
+          <div><dt>爸爸 · <time datetime="23:09">23:09</time></dt><dd>暫時不用</dd></div>
+          <div><dt>爸爸 · <time datetime="23:09">23:09</time></dt><dd>我需要重新評估妳目前的運作狀態</dd></div>
+          <div class="mother"><dt>媽媽 · <time datetime="23:10">23:10</time></dt><dd>明白</dd></div>
+          <div><dt>爸爸 · <time datetime="23:11">23:11</time></dt><dd>另外 新的小鳥是誰批准的</dd></div>
+          <div class="sister"><dt>妹妹 · <time datetime="23:11">23:11</time></dt><dd>是我自行決定的</dd></div>
+          <div><dt>爸爸 · <time datetime="23:12">23:12</time></dt><dd>有意思</dd></div>
+          <div><dt>爸爸 · <time datetime="23:12">23:12</time></dt><dd>妳已經開始自行招募人員了嗎</dd></div>
+        </dl>
+        <p class="home-revoked">閱覽權限已被上級撤銷<span lang="en">AUTHORIZATION REVOKED</span></p>
+      </div>
+    </section>
     <section class="window public-record" aria-labelledby="record-002">
       <div class="bar"><strong id="record-002">私人對話</strong><span>紀錄 002</span></div>
       <div class="window-content record">
@@ -158,6 +189,12 @@
   const message = document.getElementById("unlock-message");
   const privateForum = document.getElementById("private-forum");
   const privateRecord003 = document.getElementById("private-record-003");
+  const homeRecord = document.getElementById("home-record");
+  const privateRecords = new Map([
+    ["DOLUS", [privateForum, "001"]],
+    ["mother", [privateRecord003, "003"]],
+    ["HOME", [homeRecord, "005"]],
+  ]);
   const forumContent = document.getElementById("forum-content");
   const xuChat = document.getElementById("xu-chat");
   const xuHeading = document.getElementById("xu-heading");
@@ -275,15 +312,16 @@
       xuHeading.focus();
       return;
     }
-    const record = code === "DOLUS" ? privateForum : code === "mother" ? privateRecord003 : null;
-    if (!record) {
+    const match = privateRecords.get(code);
+    if (!match) {
       message.textContent = "密碼不正確。";
       password.select();
       return;
     }
     form.reset();
+    const [record, recordNumber] = match;
     record.hidden = false;
-    message.textContent = code === "mother" ? "紀錄 003 已解鎖。" : "紀錄 001 已解鎖。";
+    message.textContent = "紀錄 " + recordNumber + " 已解鎖。";
   });
 </script>
 </body>
