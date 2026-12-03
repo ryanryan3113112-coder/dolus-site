@@ -53,6 +53,13 @@
       border-block-end: 3px double currentColor;
     }
     .achievement-tomorrow { --title-color: #b8d8f5; }
+    .achievement-tomorrow .unlock-details { gap: .35rem; align-content: center; }
+    .achievement-tomorrow .achievement-unlocker {
+      color: var(--title-color);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+    }
     .achievement-tomorrow .achievement-name {
       font-family: "Microsoft JhengHei", system-ui, sans-serif;
       font-size: clamp(1.45rem, 4.6vw, 2.4rem);
@@ -86,9 +93,8 @@
         <small class="achievement-state">結局三</small>
         <strong class="achievement-name">沒有洋娃娃的花園</strong>
         <em class="achievement-state">「原來真正的喜歡，是允許對方離開。」</em>
-        <small class="achievement-state">已解鎖</small>
       </dt>
-      <dd><span>已解鎖人</span><strong class="achievement-unlocker">小沙沙</strong></dd>
+      <dd class="unlock-details"><span>已解鎖人</span><span class="achievement-unlocker">小沙沙</span></dd>
     </div>
   </dl>
 </main>
