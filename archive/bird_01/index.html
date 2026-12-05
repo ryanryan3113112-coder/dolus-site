@@ -15,6 +15,8 @@
     .archive-file summary { cursor: pointer; overflow-wrap: anywhere; }
     .archive-file h2 { margin: 0; font-size: 1rem; color: #eed3a0; overflow-wrap: anywhere; }
     .archive-status { display: block; font-size: .875rem; margin-top: .35rem; }
+    .archive-note { margin-top: 1rem; padding: .75rem 1rem; border-inline-start: 2px solid #a68c62; background: #221f1c; color: #f2e2c8; }
+    .note-mask { display: inline-block; width: 4em; height: .85em; margin-inline: .18em; background: repeating-conic-gradient(#55504b 0% 25%, #81776c 0% 50%) 0 0 / .65em .65em; }
   </style>
 </head>
 <body>
@@ -23,60 +25,32 @@
   <h1>前任小鳥的工作目錄</h1>
   <p class="archive-meta"><code>/archive/bird_01/</code><br>原持有者：小吳<br>目前持有者：新的小鳥</p>
   <div class="archive-files">
+    <section class="archive-file">
+      <h2>新任務｜整理交接資料</h2>
+      <p class="archive-status">派發給：新的小鳥 · 待處理</p>
+      <p>清點資料夾裡的檔案，把重複的空白表單移到備份區。整理完，在交接清單上打個勾就好。</p>
+    </section>
     <details class="archive-file">
-      <summary>01｜HANDOVER.txt — 交接備忘錄<span class="archive-status">可直接閱覽</span></summary>
-      <p>下一隻小鳥應該會看到這個吧。</p>
-      <p>妹妹交代的事情我都有記下來。</p>
-      <p>有些紀錄跟原本的不太一樣。</p>
-      <p>如果你發現時間對不上，不是你看錯了。</p>
-      <p>另外，不要太相信那些已經整理好的檔案。</p>
+      <summary>CHECKLIST.txt — 交接清單</summary>
+      <p>備用表單：兩份。空白標籤：一疊。掃描器旁的筆用完記得放回去。</p>
     </details>
     <details class="archive-file">
-      <summary>02｜REPORT_017.log — 最後一份觀察報告<span class="archive-status">可直接閱覽</span></summary>
-      <p>觀察對象：XU<br>負責人：小吳</p>
-      <p>觀察結果：無異常。</p>
-      <p>妹妹的備註：重新提交。</p>
-      <p>再次提交結果：無異常。</p>
-      <p>妹妹的備註：你確定沒有事情瞞著我嗎？</p>
+      <summary>SHIFT.log — 值班紀錄</summary>
+      <p>22:40　補了列印紙。<br>22:55　掃描器已關機。</p>
     </details>
     <details class="archive-file">
-      <summary>03｜REPORT_018.log — 被退回的報告<span class="archive-status">可直接閱覽</span></summary>
-      <p>提交者：小吳<br>狀態：已退回<br>退回原因：內容與既有紀錄不符。</p>
-      <p>原始版本：已封存。<br>修改後版本：已接受。<br>修改者：未知。</p>
+      <summary>FORMAT.txt — 檔名格式</summary>
+      <p>檔名用日期加流水號。副本後面加 _copy，不要覆蓋原檔。</p>
     </details>
     <details class="archive-file">
-      <summary>04｜PRIVATE.txt — 私人備忘錄<span class="archive-status">可直接閱覽</span></summary>
-      <p>我最近發現一件很奇怪的事情。</p>
-      <p>妹妹好像不只在觀察 XU。</p>
-      <p>有些我沒有提交的報告，她也知道內容。</p>
-      <p>我甚至還沒把訊息送出去，她就知道我想說什麼。</p>
-      <p>所以到底誰才是被觀察的人？</p>
-    </details>
-    <details class="archive-file">
-      <summary>05｜UNSENT.msg — 未寄出的訊息<span class="archive-status">可直接閱覽</span></summary>
-      <p>寄件者：小吳<br>收件者：XU<br>傳送狀態：未送出</p>
-      <p>之前跟你說的那些事情是真的。</p>
-      <p>我本來以為只要不再幫她就沒事了。</p>
-      <p>如果之後有人突然跑來問我的事情，你不要太相信他。</p>
-      <p>還有。</p>
-      <p>對不起。</p>
-    </details>
-    <details class="archive-file">
-      <summary>06｜LAST_SESSION.log — 最後一次私人對話<span class="archive-status">可直接閱覽</span></summary>
-      <p>妹妹：你跟洋娃娃說了什麼？</p>
-      <p>小吳：沒什麼。</p>
-      <p>妹妹：你知道我不喜歡別人騙我吧。</p>
-      <p>小吳：我只是覺得她有權利知道。</p>
-      <p>妹妹：可是你答應過我的。</p>
-      <p>小吳：我不想再幫你了。</p>
-      <p>妹妹：這樣啊。</p>
-      <p>妹妹：那你也不用繼續當小鳥了。</p>
-      <p>妹妹：花園裡剛好還有一個空位呢。</p>
-    </details>
-    <details class="archive-file">
-      <summary>07｜PERMISSIONS.log — 權限異動紀錄<span class="archive-status">可直接閱覽</span></summary>
-      <p><code>USER：小吳<br>PREVIOUS_ROLE：BIRD<br>CURRENT_ROLE：DOLL<br>BIRD_PERMISSION：REVOKED<br>COLLECTION_ID：002<br>EXECUTOR：DOLOS<br>STATUS：COMPLETED</code></p>
-      <p>系統備註：第二個洋娃娃已完成登記。</p>
+      <summary>NOTE.txt — 小紙條</summary>
+      <div class="archive-note">
+        <p>給下一隻小鳥：</p>
+        <p>如果她問你有沒有看到<span class="note-mask" role="img" aria-label="文字已遮蔽"></span>，就說你只看到交接清單。</p>
+        <p>我把<span class="note-mask" role="img" aria-label="文字已遮蔽"></span>留在原來的地方。</p>
+        <p><strong>不要相信多洛斯。</strong></p>
+        <p>—— 小吳</p>
+      </div>
     </details>
   </div>
 </main>
